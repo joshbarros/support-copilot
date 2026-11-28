@@ -1,0 +1,24 @@
+name: ci
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v5
+      - run: uv run --with ruff ruff check .
+      - run: |
+          uv run python -c "
+          from app.copilot import classify, triage
+          c = classify('I was charged twice, urgent refund')
+          assert c['category'] == 'billing' and c['priority'] == 'high', c
+          t = triage('I forgot my password')
+          assert t['classification']['category'] == 'account', t
+          assert 'password' in ' '.join(t['sources']).lower(), t
+          print('support-copilot ok:', c)
+          "

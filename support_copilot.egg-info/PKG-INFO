@@ -1,0 +1,10 @@
+Metadata-Version: 2.4
+Name: support-copilot
+Version: 0.1.0
+Summary: Support copilot: classify a ticket and draft a grounded reply from a knowledge base.
+Requires-Python: >=3.11
+License-File: LICENSE
+Requires-Dist: fastapi>=0.115
+Requires-Dist: uvicorn[standard]>=0.32
+Requires-Dist: httpx>=0.27
+Dynamic: license-file
